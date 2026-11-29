@@ -3,3 +3,6 @@
 
 # my progress file
 PROGRESS.md
+
+# hugging face LoRA code - train_lora.sh
+third_party/
