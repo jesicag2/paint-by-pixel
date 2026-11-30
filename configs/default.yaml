@@ -4,6 +4,7 @@
 model:
   base_model: "stable-diffusion-v1-5/stable-diffusion-v1-5"   # hugging face model
   lora_path: null          
+  lora_scale: 1.0
 
 generation:
   height: 512              
