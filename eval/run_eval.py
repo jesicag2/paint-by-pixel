@@ -51,6 +51,7 @@ def main():
     ap.add_argument("--config", default=None)
     ap.add_argument("--variants", nargs="*", default=None)
     ap.add_argument("--no-clip", action="store_true")
+    ap.add_argument("--fresh", action="store_true", help="re-score models already saved in results/cache/")
     args = ap.parse_args()
 
     cfg = load_config(args.config)
@@ -62,18 +63,29 @@ def main():
     method0, grid = cfg["palette"]["method"], cfg["cleanup"]["grid_size"]
     lo, hi = cfg["eval"]["usable_min_opaque"], cfg["eval"]["usable_max_opaque"]
 
-    rows, pal_rows, safety_rows, clip_jobs = [], [], [], []
+    # score one at a time to not loose connection 
+    cache = res / "cache"
+    cache.mkdir(exist_ok=True)
+    scorer, txt, pos = None, None, None
+    frames, pal_frames, safety_rows = [], [], []
     for v in variants:
         man = pd.read_csv(raw_root / v / "manifest.csv").drop_duplicates("file", keep="last")
         if "safety_mode" not in man.columns:
             man["safety_mode"] = "on"
         safety_rows.append({"variant": v, "images": len(man), "flagged": int(man.nsfw_flag.sum()),
                             "flag_rate": float(man.nsfw_flag.mean())})
+        done, done_pal = cache / f"per_image_{v}.csv", cache / f"palette_{v}.csv"
+        if done.exists() and done_pal.exists() and not args.fresh:
+            frames.append(pd.read_csv(done)); pal_frames.append(pd.read_csv(done_pal))
+            print(f"{v}: already scored, loaded from {done.name}", flush=True)
+            continue
+
         blank = (man.nsfw_flag == 1) & (man.safety_mode == "on")  # images replaced with black
         man = man[~blank]
         for stage in ("naive", "clean"):
             (sprite_root / f"{v}_{stage}").mkdir(parents=True, exist_ok=True)
-        for _, m in man.iterrows():
+        rows, pal_rows, clip_jobs = [], [], []
+        for n, (_, m) in enumerate(man.iterrows(), 1):
             raw = Image.open(raw_root / v / m["file"]).convert("RGB")
             base = {"variant": v, "prompt_id": int(m["prompt_id"]), "category": m["category"], "subject": m["subject"],
                     "seed": int(m["seed"]), "file": m["file"], "gen_seconds": float(m["seconds"]),
@@ -81,7 +93,7 @@ def main():
 
             rows.append({**base, "config": f"{v}_raw", "grid_cleanliness": grid_cleanliness(raw, grid),
                          "n_colors": distinct_colors(raw)})
-            clip_jobs.append((len(rows) - 1, raw))
+            clip_jobs.append((len(rows) - 1, raw.resize((224, 224), Image.Resampling.BICUBIC)))  # small copy
 
             naive = naive_downscale(raw, grid)
             naive.save(sprite_root / f"{v}_naive" / m["file"])
@@ -105,19 +117,31 @@ def main():
                 p = hard if method == method0 else make_puzzle(snapped, cfg, "hard", method)
                 pal_rows.append({"variant": v, "method": method, "ciede2000": mean_ciede2000(snapped, p.solution()),
                                  "n_colors": p.n_colors, "one_cell_regions": count_small_regions(p.index_map, 1)})
-        print(f"scored {v}: {len(man)} images ({int(blank.sum())} blank skipped)")
+            del raw, snapped
+            if n % 25 == 0:
+                print(f"  {v}: {n}/{len(man)} images", flush=True)
 
-    df = pd.DataFrame(rows)
-    if not args.no_clip and len(df):
-        scorer = CLIPScorer(cfg["eval"]["clip_model"])
-        prompts = read_prompts(cfg)
-        pos = {p["id"]: i for i, p in enumerate(prompts)}
-        txt = scorer.embed_texts([p["subject"] for p in prompts])
-        idxs = [i for i, _ in clip_jobs]
-        emb = scorer.embed_images([im for _, im in clip_jobs])
-        own = np.array([pos[df.loc[i, "prompt_id"]] for i in idxs])
-        df.loc[idxs, "clip_score"] = scorer.clip_score(emb, txt[own])
-        df.loc[idxs, "clip_top1"] = scorer.top1_retrieval(emb, own, txt)
+        vdf = pd.DataFrame(rows)
+        if not args.no_clip and len(vdf):
+            if scorer is None:
+                print("loading CLIP...", flush=True)
+                scorer = CLIPScorer(cfg["eval"]["clip_model"])
+                prompts = read_prompts(cfg)
+                pos = {p["id"]: i for i, p in enumerate(prompts)}
+                txt = scorer.embed_texts([p["subject"] for p in prompts])
+            idxs = [i for i, _ in clip_jobs]
+            emb = scorer.embed_images([im for _, im in clip_jobs])
+            own = np.array([pos[vdf.loc[i, "prompt_id"]] for i in idxs])
+            vdf.loc[idxs, "clip_score"] = scorer.clip_score(emb, txt[own])
+            vdf.loc[idxs, "clip_top1"] = scorer.top1_retrieval(emb, own, txt)
+        vdf.to_csv(done, index=False)
+        pd.DataFrame(pal_rows).to_csv(done_pal, index=False)
+        frames.append(vdf); pal_frames.append(pd.DataFrame(pal_rows))
+        print(f"scored {v}: {len(man)} images ({int(blank.sum())} blank skipped) -> saved {done.name}", flush=True)
+        del clip_jobs, rows
+
+    df = pd.concat(frames, ignore_index=True)
+    pal_rows = pd.concat(pal_frames, ignore_index=True).to_dict("records")
     df.to_csv(res / "per_image.csv", index=False)
 
     metrics = [c for c in ["clip_score", "clip_top1", "grid_cleanliness", "n_colors", "ciede2000",

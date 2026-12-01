@@ -27,14 +27,15 @@ def main():
     cfg = load_config(args.config)
     scorer = CLIPScorer(cfg["eval"]["clip_model"])
     train = sorted(resolve(args.train_dir).glob("*.png"))
-    train_emb = scorer.embed_images([Image.open(f) for f in train])
+    small = lambda f: Image.open(f).convert("RGB").resize((224, 224))  # small copies keep memory low
+    train_emb = scorer.embed_images([small(f) for f in train])
     res = resolve(cfg["eval"]["results_dir"])
     (res / "figures").mkdir(parents=True, exist_ok=True)
 
     rows = []
     for v in args.variants:
         files = sorted((resolve(cfg["eval"]["out_dir"]) / "raw" / v).glob("*.png"))
-        sims = scorer.embed_images([Image.open(f) for f in files]) @ train_emb.T
+        sims = scorer.embed_images([small(f) for f in files]) @ train_emb.T
         nn, best = sims.argmax(1), sims.max(1)
         rows += [{"variant": v, "file": f.name, "nearest_train": train[j].name, "cosine": float(s)}
                  for f, j, s in zip(files, nn, best)]
