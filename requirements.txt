@@ -15,3 +15,10 @@ peft>=0.13,<0.15
 datasets>=2.19 
 tensorboard 
 pandas
+
+# cleanup, palette, puzzle
+scipy
+scikit-learn 
+scikit-image
+matplotlib 
+pytest 

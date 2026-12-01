@@ -17,6 +17,26 @@ generation:
   seeds: [0, 1, 2, 3]   
   safety_checker: "report" 
 
+cleanup:                  
+  grid_size: 32           
+  bg_method: "floodfill"  
+  bg_tolerance: 30.0      
+  remove_edge_bars: true 
+  snap_method: "median" 
+  alpha_threshold: 0.5  
+
+palette:        
+  method: "kmeans"     
+  n_colors: 12    
+  fixed_palette: "pico8" 
+
+puzzle:    
+  cell_px: 24     
+  easy_n_colors: 6
+  easy_min_region: 3   
+  hard_min_region: 1   
+  min_color_delta_e: 6.0  
+
 eval:
   prompts_file: "eval/prompts.csv"
   out_dir: "outputs/eval"  
