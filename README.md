@@ -19,7 +19,7 @@ What came back (seed 0):
 None of these can be dropped into a game or turned into a coloring page as-is,
 which is what this project sets out to fix.
 
-![Baseline: plain SD 1.5, seed 0](results/baseline/baseline_grid_seed0.png)
+![Baseline: plain SD 1.5, seed 0](results/figures/baseline_grid_seed0.png)
 
 
 ## Approach
@@ -47,4 +47,4 @@ which is what this project sets out to fix.
 
 
 ## Current status
-**Building dataset** Baseline complete - 200 images. Next: collecting and captioning the dataset (CCO sprites)
+**Building v2 dataset** v1 evaluated, training in a v2 more balanced and cozier dataset
