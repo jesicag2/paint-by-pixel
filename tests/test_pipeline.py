@@ -82,11 +82,11 @@ def test_edge_bar_removed_even_with_background_specks():
     rng = np.random.default_rng(0)
     im = Image.new("RGB", (512, 512), (245, 243, 240))
     d = ImageDraw.Draw(im)
-    d.rectangle([0, 0, 38, 511], fill=(5, 5, 5))
+    d.rectangle([0, 0, 88, 511], fill=(5, 5, 5))
     d.ellipse([150, 120, 400, 420], fill=(230, 60, 60))
     a = np.asarray(im).copy()
-    a[rng.integers(0, 512, 4000), rng.integers(39, 512, 4000)] = (190, 185, 180)
-    a[260, 39:150] = (180, 175, 170) 
+    a[rng.integers(0, 512, 4000), rng.integers(89, 512, 4000)] = (190, 185, 180)
+    a[260, 89:150] = (180, 175, 170) 
     nb = np.asarray(remove_background(Image.fromarray(a), "floodfill", 30))
     assert nb[256, 10, 3] == 0 and nb[270, 275, 3] == 255
 

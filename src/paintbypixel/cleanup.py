@@ -39,7 +39,7 @@ def remove_background_rembg(img: Image.Image) -> Image.Image:
         raise ImportError("bg_method='rembg' needs `pip install rembg`") from e
     return remove(img.convert("RGBA"))
 
-def _clear_edge_bands(rgba: np.ndarray, max_thickness: float = 0.15, min_thickness: float = 0.02, full: float = 0.9, gap: int = 8) -> None:
+def _clear_edge_bands(rgba: np.ndarray, max_thickness: float = 0.25, min_thickness: float = 0.02, full: float = 0.9, gap: int = 8) -> None:
     """Edge-bar check to clear it."""
     h, w = rgba.shape[:2]
     filled = rgba[..., 3] > 0
@@ -58,7 +58,7 @@ def _clear_edge_bands(rgba: np.ndarray, max_thickness: float = 0.15, min_thickne
             else:
                 rgba[h - k:, :, 3] = 0
 
-def remove_edge_bars(img: Image.Image, max_thickness: float = 0.12, min_length: float = 0.5) -> Image.Image:
+def remove_edge_bars(img: Image.Image, max_thickness: float = 0.25, min_length: float = 0.5) -> Image.Image:
     """Make thin strips that touch the image border transparent."""
     rgba = np.array(img.convert("RGBA"))
     _clear_edge_bands(rgba)
