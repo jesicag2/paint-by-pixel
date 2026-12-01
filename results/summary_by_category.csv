@@ -14,3 +14,13 @@ lora_r16_half_clean,creatures,27.916470525,0.875
 lora_r16_half_clean,food,25.255846124999998,0.85
 lora_r16_half_clean,furniture,26.841465525,0.8
 lora_r16_half_clean,plants,26.995721824999997,0.875
+lora_v2_clean,accessories,23.3444742,0.975
+lora_v2_clean,creatures,27.960419175,0.925
+lora_v2_clean,food,26.6088613,0.95
+lora_v2_clean,furniture,24.304957725,0.9
+lora_v2_clean,plants,26.621861775000003,1.0
+lora_v2_half_clean,accessories,24.492798525,0.95
+lora_v2_half_clean,creatures,28.432036349999997,0.975
+lora_v2_half_clean,food,26.2184216,0.925
+lora_v2_half_clean,furniture,25.6656184,0.75
+lora_v2_half_clean,plants,27.73494815,0.9

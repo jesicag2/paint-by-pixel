@@ -47,4 +47,4 @@ which is what this project sets out to fix.
 
 
 ## Current status
-**Building v2 dataset** v1 evaluated, training in a v2 more balanced and cozier dataset
+**v2 evaluated** rebalanced data improves a few of the categories
