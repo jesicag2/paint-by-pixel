@@ -73,3 +73,25 @@ def test_puzzle_easy_vs_hard(tmp_path):
     assert render_puzzle(hard).size[0] > 32 * 20
     export_pdf(hard, str(tmp_path / "p.pdf"))
     assert (tmp_path / "p.pdf").stat().st_size > 1000
+
+
+def test_edge_bar_removed_even_with_background_specks():
+    """Regression test: in real baseline images, faint background specks connected the black
+    bar to the object.
+    """
+    rng = np.random.default_rng(0)
+    im = Image.new("RGB", (512, 512), (245, 243, 240))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, 38, 511], fill=(5, 5, 5))
+    d.ellipse([150, 120, 400, 420], fill=(230, 60, 60))
+    a = np.asarray(im).copy()
+    a[rng.integers(0, 512, 4000), rng.integers(39, 512, 4000)] = (190, 185, 180)
+    a[260, 39:150] = (180, 175, 170) 
+    nb = np.asarray(remove_background(Image.fromarray(a), "floodfill", 30))
+    assert nb[256, 10, 3] == 0 and nb[270, 275, 3] == 255
+
+
+def test_object_touching_edge_is_kept():
+    im = Image.new("RGB", (512, 512), (250, 250, 250))
+    ImageDraw.Draw(im).ellipse([-60, 100, 300, 420], fill=(40, 160, 70))
+    assert np.asarray(remove_background(im, "floodfill", 30))[260, 5, 3] == 255
