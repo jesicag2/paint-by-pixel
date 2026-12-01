@@ -15,6 +15,7 @@ generation:
   prompt_template: "{prompt}, pixel art sprite, single object, centered, plain white background"
   negative_prompt: "blurry, photo, realistic, 3d render, text, watermark, multiple objects, gradient background, shadow"
   seeds: [0, 1, 2, 3]   
+  safety_checker: "report" 
 
 eval:
   prompts_file: "eval/prompts.csv"
