@@ -40,3 +40,9 @@ puzzle:
 eval:
   prompts_file: "eval/prompts.csv"
   out_dir: "outputs/eval"  
+  results_dir: "results" 
+  clip_model: "openai/clip-vit-base-patch32"
+  palette_methods: ["kmeans", "median_cut", "fixed"]
+  usable_min_opaque: 0.05
+  usable_max_opaque: 0.90
+
