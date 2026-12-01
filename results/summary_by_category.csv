@@ -1,0 +1,16 @@
+config,category,clip_score,auto_usable
+base_clean,accessories,25.598754525,0.725
+base_clean,creatures,28.133980575,0.75
+base_clean,food,27.46490445,0.55
+base_clean,furniture,27.659436175000003,0.575
+base_clean,plants,28.261505075000002,0.725
+lora_r16_clean,accessories,24.199498900000002,0.975
+lora_r16_clean,creatures,26.438720575,0.95
+lora_r16_clean,food,26.69379515,1.0
+lora_r16_clean,furniture,25.864405599999998,1.0
+lora_r16_clean,plants,26.888095725,0.975
+lora_r16_half_clean,accessories,24.700167525,0.875
+lora_r16_half_clean,creatures,27.916470525,0.875
+lora_r16_half_clean,food,25.255846124999998,0.85
+lora_r16_half_clean,furniture,26.841465525,0.8
+lora_r16_half_clean,plants,26.995721824999997,0.875

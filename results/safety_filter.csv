@@ -1,0 +1,4 @@
+variant,images,flagged,flag_rate
+base,200,12,0.06
+lora_r16,200,151,0.755
+lora_r16_half,200,74,0.37
