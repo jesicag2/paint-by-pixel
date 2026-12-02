@@ -1,0 +1,31 @@
+pair,subject,question,lora_v2_half,base,neither
+P01,bowl of ramen with egg,recog,4,8,3
+P01,bowl of ramen with egg,pixel,6,9,0
+P01,bowl of ramen with egg,color,8,7,0
+P02,hedgehog,recog,5,3,7
+P02,hedgehog,pixel,10,5,0
+P02,hedgehog,color,11,4,0
+P03,hair bow,recog,3,1,11
+P03,hair bow,pixel,3,12,0
+P03,hair bow,color,3,12,0
+P04,pair of sneakers,recog,0,14,1
+P04,pair of sneakers,pixel,0,15,0
+P04,pair of sneakers,color,0,15,0
+P05,cozy armchair,recog,1,13,1
+P05,cozy armchair,pixel,5,10,0
+P05,cozy armchair,color,8,7,0
+P06,pink orchid is a vase,recog,7,8,0
+P06,pink orchid is a vase,pixel,7,8,0
+P06,pink orchid is a vase,color,8,7,0
+P07,red mushroom with white spots,recog,10,5,0
+P07,red mushroom with white spots,pixel,3,12,0
+P07,red mushroom with white spots,color,6,9,0
+P08,mug of hot cocoa with marshmallows,recog,2,12,1
+P08,mug of hot cocoa with marshmallows,pixel,5,10,0
+P08,mug of hot cocoa with marshmallows,color,8,7,0
+P09,ladybug,recog,5,7,3
+P09,ladybug,pixel,7,8,0
+P09,ladybug,color,8,7,0
+P10,wooden stool,recog,0,14,1
+P10,wooden stool,pixel,2,13,0
+P10,wooden stool,color,3,12,0
