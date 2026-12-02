@@ -22,3 +22,6 @@ scikit-learn
 scikit-image
 matplotlib 
 pytest 
+
+# demo app
+gradio>=5.9,<6  
